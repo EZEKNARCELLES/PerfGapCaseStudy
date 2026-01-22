@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Case Study: Turning Around Team Performance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #3e3d6c;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #3e3d6c;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #3e3d6c;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3e3d6c;
+        }
+
+        .section h3 {
+            color: #5a5889;
+            font-size: 20px;
+            margin: 25px 0 15px 0;
+        }
+
+        .section p, .section li {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .section ul, .section ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+        }
+
+        .callout {
+            background: #f5f5fa;
+            border-left: 4px solid #3e3d6c;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .callout strong {
+            color: #3e3d6c;
+            font-size: 18px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(253, 203, 110, 0.3);
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: #2d3436;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table thead tr {
+            background: #3e3d6c;
+            color: white;
+            text-align: left;
+        }
+
+        table th, table td {
+            padding: 15px;
+        }
+
+        table tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f5f5fa;
+        }
+
+        table tbody tr:hover {
+            background: #e8e8f0;
+        }
+
+        .reflection-card {
+            background: white;
+            border: 2px solid #3e3d6c;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .reflection-card:hover {
+            box-shadow: 0 8px 20px rgba(62, 61, 108, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .reflection-card h4 {
+            color: #3e3d6c;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .result-item {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .result-item h4 {
+            color: #2d3436;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .result-item p {
+            color: #636e72;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e8e8f0;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary {
+            background: #3e3d6c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a5889;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(62, 61, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: #dfe6e9;
+            color: #2d3436;
+        }
+
+        .btn-secondary:hover {
+            background: #b2bec3;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e8e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #3e3d6c;
+            transition: width 0.5s ease;
+        }
+
+        .step-indicator {
+            text-align: center;
+            color: #636e72;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .content {
+                padding: 25px 20px;
+            }
+
+            .section h2 {
+                font-size: 20px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            table th, table td {
+                padding: 10px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Case Study: Turning Around Team Performance at XYZ Solutions</h1>
+            <p>An Interactive Learning Experience</p>
+        </div>
+
+        <div class="content">
+            <div class="step-indicator">
+                <span id="stepText">Step 1 of 6</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 16.67%"></div>
+            </div>
+
+            <!-- Section 1: The Situation -->
+            <div class="section active" id="section1">
+                <h2>The Situation</h2>
+                <p>Maria, a team leader at XYZ Solutions BPO, noticed troubling patterns over three months:</p>
+                <ul>
+                    <li>Her team's Average Handling Time (AHT) increased by 18%</li>
+                    <li>Customer satisfaction scores dropped from 4.2 to 3.7</li>
+                    <li>Two of her best agents recently resigned</li>
+                </ul>
+                <p>When she mentioned these issues to her manager, she was told to "motivate the team better" and "push for faster call times."</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Sound familiar?</strong> Many leaders face similar red flags but struggle to know where to start.</p>
+                </div>
+            </div>
+
+            <!-- Section 2: The Problem -->
+            <div class="section" id="section2">
+                <h2>The Problem Beneath the Surface</h2>
+                <p>Maria initially responded with common quick fixes:</p>
+                <ul>
+                    <li>Sent motivational emails about meeting targets</li>
+                    <li>Reminded agents about AHT goals in team huddles</li>
+                    <li>Offered incentives for faster call resolution</li>
+                </ul>
+
+                <h3>The Result?</h3>
+                <div class="callout">
+                    <p>AHT improved slightly, but customer satisfaction dropped further to <strong>3.4</strong>, and she received complaints about agents rushing through calls. One more agent resigned, citing "unrealistic pressure."</p>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>Maria was treating symptoms without diagnosing the root cause.</strong></p>
+                </div>
+            </div>
+
+            <!-- Section 3: The Diagnostic Approach -->
+            <div class="section" id="section3">
+                <h2>The Diagnostic Approach</h2>
+                <p>After learning about diagnostic tools and feedback mechanisms, Maria took a different approach:</p>
+
+                <h3>Step 1: Gather Data Systematically</h3>
+                <ul>
+                    <li>Reviewed call recordings and quality scores</li>
+                    <li>Conducted one-on-one conversations with agents</li>
+                    <li>Analyzed resignation exit interviews</li>
+                    <li>Examined workflow and system logs</li>
+                </ul>
+
+                <h3>Step 2: Identify the Real Issues</h3>
+                <p>The diagnosis revealed:</p>
+                <ul>
+                    <li>The client's e-commerce platform had a recent update that agents weren't trained on</li>
+                    <li>Knowledge base articles were outdated, forcing agents to search multiple sources</li>
+                    <li>Top performers felt undervalued—no career growth path in 18+ months</li>
+                    <li>New hires were struggling without proper mentoring</li>
+                </ul>
